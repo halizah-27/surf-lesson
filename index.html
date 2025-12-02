@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uluwatu Fun Surf Bali - Surf Lesson</title>
+    <!-- Font Awesome untuk ikon sosial media -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ========================================
+           RESET & BASE STYLES
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========================================
+           HEADER & NAVIGATION
+           ======================================== */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .logo-circle {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e3c72;
+            font-size: 1.5rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 1rem;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        /* ========================================
+           HERO SECTION
+           ======================================== */
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 120px 20px 60px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 30px auto;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           PRICING SECTION
+           ======================================== */
+        .pricing {
+            padding: 60px 20px;
+            background: #f5f5f5;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border: 3px solid #2a5298;
+            border-radius: 10px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .price {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #2a5298;
+            margin-bottom: 5px;
+        }
+
+        .price-subtitle {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+
+        .features li:before {
+            content: "✓";
+            color: white;
+            background: #4CAF50;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+        }
+
+        .book-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .book-btn:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        /* ========================================
+           GALLERY SECTION
+           ======================================== */
+        .gallery {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* ========================================
+           CONTACT SECTION
+           ======================================== */
+        .contact {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .contact-btn {
+            padding: 14px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+        }
+
+        .email-btn {
+            background: #FF9800;
+            color: white;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 35px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            color: #1e3c72;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: transform 0.3s, background 0.3s, color 0.3s;
+            font-weight: bold;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .social-icon.facebook:hover {
+            background: #1877f2;
+            color: white;
+        }
+
+        .social-icon.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+        }
+
+        .social-icon.youtube:hover {
+            background: #FF0000;
+            color: white;
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* ========================================
+           WHATSAPP FLOAT BUTTON
+           ======================================== */
+        .whatsapp-float {
+            position: fixed;
+            width: 55px;
+            height: 55px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 28px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN - TABLET
+           ======================================== */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1rem;
+                gap: 10px;
+            }
+
+            .logo-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.3rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #1e3c72;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li a {
+                font-size: 1.1rem;
+            }
+
+            .hero {
+                padding: 100px 20px 50px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-image {
+                max-width: 240px;
+                height: 240px;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.8rem;
+            }
+
+            .pricing {
+                padding: 50px 20px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .pricing-card {
+                padding: 30px 20px;
+            }
+
+            .price {
+                font-size: 2.5rem;
+            }
+
+            .gallery {
+                padding: 50px 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .contact {
+                padding: 50px 20px;
+            }
+
+            .contact h2 {
+                font-size: 1.8rem;
+            }
+
+            .contact p {
+                font-size: 1rem;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo span {
+                font-size: 0.85rem;
+            }
+
+            .logo-circle {
+                width: 35px;
+                height: 35px;
+                font-size: 1.1rem;
+            }
+
+            .hero {
+                padding: 90px 15px 40px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero-image {
+                max-width: 200px;
+                height: 200px;
+                margin: 20px auto;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .pricing, .gallery, .contact {
+                padding: 40px 15px;
+            }
+
+            .pricing-card {
+                padding: 25px 15px;
+            }
+
+            .pricing-card h3 {
+                font-size: 1.4rem;
+            }
+
+            .price {
+                font-size: 2.2rem;
+            }
+
+            .features li {
+                font-size: 0.9rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .contact h2 {
+                font-size: 1.6rem;
+            }
+
+            .contact p {
+                font-size: 0.95rem;
+            }
+
+            .social-links {
+                gap: 12px;
+            }
+
+            .social-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            footer p {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-circle">🌊</div>
+                <span>ULUWATU SURF BALI</span>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul id="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content container">
+            <h1>Welcome to Uluwatu Fun Surf Bali</h1>
+            <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&h=600&fit=crop" alt="Surf Lesson" class="hero-image">
+            <p>Bali is a surfer's paradise, popular among beginners and professionals alike. At Uluwatu Bali, we offer private surf lessons for all skill levels, as well as group surf lessons for intermediate and advanced surfers.</p>
+            <p>For above-average surfers, our instructors are passionate locals who will ensure you have fun while riding the waves. Whether you are just starting your professional surfing journey, join us to make the most of our local knowledge. Have fun and make your surfing holiday an unforgettable experience.</p>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <h2 class="section-title">Pricing</h2>
+        <p class="section-subtitle">ULUWATU SURF LESSON</p>
+        <div class="pricing-grid container">
+            <div class="pricing-card">
+                <h3>Group lesson</h3>
+                <div class="price">500k</div>
+                <p class="price-subtitle">( each )</p>
+                <ul class="features">
+                    <li>Group size of 3 to more</li>
+                    <li>Includes surf board rental</li>
+                    <li>2 hours duration</li>
+                </ul>
+                <a href="#contact" class="book-btn">
+                    <i class="fas fa-calendar-check"></i> Book Now
+                </a>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Semi-private</h3>
+                <div class="price">550k</div>
+                <p class="price-subtitle">( each )</p>
+                <ul class="features">
+                    <li>2 to 3 people</li>
+                    <li>Includes surf board rental</li>
+                    <li>2 hours duration</li>
+                </ul>
+                <a href="#contact" class="book-btn">
+                    <i class="fas fa-calendar-check"></i> Book Now
+                </a>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Private lesson</h3>
+                <div class="price">600k</div>
+                <p class="price-subtitle">( each )</p>
+                <ul class="features">
+                    <li>1 to 1 - fully personalized</li>
+                    <li>Includes surf board rental</li>
+                    <li>2 hours duration</li>
+                </ul>
+                <a href="#contact" class="book-btn">
+                    <i class="fas fa-calendar-check"></i> Book Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Photo Gallery</h2>
+        <p class="section-subtitle">ULUWATU SURF LESSON</p>
+        <div class="gallery-grid container">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=400&h=400&fit=crop" alt="Surf Lesson 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=400&h=400&fit=crop" alt="Surf Lesson 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1459617109482-cbadcc8f6b5f?w=400&h=400&fit=crop" alt="Surf Lesson 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1476673160081-cf065607f449?w=400&h=400&fit=crop" alt="Surf Lesson 4">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1471922694854-ff1b63b20054?w=400&h=400&fit=crop" alt="Surf Lesson 5">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1502933691298-84fc14542831?w=400&h=400&fit=crop" alt="Surf Lesson 6">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Book Now</h2>
+            <p>Reach out to me through either WhatsApp or email, and we can work everything out together!</p>
+            <div class="contact-buttons">
+                <a href="https://wa.me/6282145678901" target="_blank" class="contact-btn whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="mailto:info@uluwatufunsurfbali.com" class="contact-btn email-btn">
+                    <i class="fas fa-envelope"></i> Email
+                </a>
+            </div>
+            <div class="social-links">
+                <a href="https://facebook.com/uluwatusurfbali" target="_blank" class="social-icon facebook" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com/uluwatusurfbali" target="_blank" class="social-icon instagram" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://youtube.com/@uluwatusurfbali" target="_blank" class="social-icon youtube" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Copyright © 2025 Uluwatu Fun Surf Bali. All Right Reserved</p>
+        <p>Powered by PT. Bali Web Design</p>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/+62 87880316963" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuLinks = document.querySelectorAll('nav a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const menu = document.getElementById('menu');
+                    menu.classList.remove('active');
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(30, 60, 114, 0.95)';
+                    header.style.backdropFilter = 'blur(10px)';
+                } else {
+                    header.style.background = 'linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)';
+                    header.style.backdropFilter = 'none';
+                }
+            });
+
+            menuLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = href.substring(1);
+                        const targetSection = document.getElementById(targetId);
+                        
+                        if (targetSection) {
+                            const headerHeight = document.querySelector('header').offsetHeight;
+                            const targetPosition = targetSection.offsetTop - headerHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                const menu = document.getElementById('menu');
+                const menuToggle = document.querySelector('.menu-toggle');
+                const nav = document.querySelector('nav');
+                
+                if (menu.classList.contains('active') && 
+                    !nav.contains(e.target) && 
+                    !menuToggle.contains(e.target)) {
+                    menu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
